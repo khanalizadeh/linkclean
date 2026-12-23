@@ -13,3 +13,9 @@ powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\desktop\Start-Lin
 Linkclean watches for newly copied text while it runs. When a clipboard item contains a single HTTP or HTTPS URL with removable tracking parameters, Linkclean replaces the item with the cleaned URL as plain text. Links with recognized signature parameters are left intact. Processing stays on your device.
 
 Right-click the tray icon to pause or exit. Linkclean runs in your Windows session and starts when you launch it.
+
+## Tracking coverage
+
+Linkclean uses a local list of known tracking query parameters. Short names such as `si` are removed only on sites where they are known tracking parameters. Unknown parameters, redirect destinations, and fragments are preserved. Sites can add new tracking parameters at any time.
+
+The rules draw on [Firefox Copy Clean Link](https://searchfox.org/firefox-main/source/toolkit/components/antitracking/StripOnShareLists), [Brave's query filter](https://github.com/brave/adblock-lists/blob/master/brave-lists/query-filter.json), and [Google Ads URL parameter documentation](https://support.google.com/google-ads/answer/16193746).
