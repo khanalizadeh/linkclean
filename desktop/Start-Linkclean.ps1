@@ -4,7 +4,10 @@ if ([Threading.Thread]::CurrentThread.GetApartmentState() -ne 'STA') {
     throw 'Start Linkclean using powershell.exe -STA.'
 }
 
-$nodePath = (Get-Command node.exe -CommandType Application).Source
+$nodePath = Join-Path $PSScriptRoot 'node.exe'
+if (-not (Test-Path -LiteralPath $nodePath -PathType Leaf)) {
+    $nodePath = (Get-Command node.exe -CommandType Application).Source
+}
 $cleanerPath = Join-Path $PSScriptRoot 'clean-clipboard.cjs'
 
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -71,8 +74,9 @@ $pauseItem.Add_Click({
 $exitItem = $menu.Items.Add('Exit')
 $exitItem.Add_Click({ $context.ExitThread() })
 
+$icon = New-Object Drawing.Icon (Join-Path $PSScriptRoot 'Linkclean.ico')
 $tray = New-Object Windows.Forms.NotifyIcon
-$tray.Icon = [Drawing.SystemIcons]::Information
+$tray.Icon = $icon
 $tray.Text = 'Linkclean'
 $tray.ContextMenuStrip = $menu
 $tray.Visible = $true
@@ -83,6 +87,7 @@ try {
 } finally {
     $timer.Dispose()
     $tray.Dispose()
+    $icon.Dispose()
     $menu.Dispose()
     $context.Dispose()
 }

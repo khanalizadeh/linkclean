@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Linkclean" Language="1033" Version="1.0.0"
+           Manufacturer="Linkclean" UpgradeCode="FF30576D-9438-4FBC-B9AA-89320D509C8E">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Platform="x64" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Linkclean is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Condition Message="Linkclean requires a compatible 64-bit version of Windows.">
+      Installed OR (VersionNT64 &gt;= 603)
+    </Condition>
+    <Icon Id="Linkclean.ico" SourceFile="$(var.Desktop)\Linkclean.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Linkclean.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/khanalizadeh/linkclean" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLFOLDER" Name="Linkclean">
+          <Component Id="TrayApp" Guid="0F7CDC95-8467-4BCB-98D1-1D23BD4BE3BB" Win64="yes">
+            <File Id="TrayLauncher" Source="$(var.Output)\Linkclean.exe" />
+            <File Source="$(var.Desktop)\Start-Linkclean.ps1" />
+            <File Source="$(var.Desktop)\clean-clipboard.cjs" />
+            <File Source="$(var.Desktop)\clean-url.cjs" />
+            <File Source="$(var.Desktop)\Linkclean.ico" />
+            <File Source="$(var.Runtime)\node.exe" />
+            <File Name="Node-LICENSE.txt" Source="$(var.Runtime)\LICENSE" />
+            <Shortcut Id="StartLinkclean" Directory="ProgramMenuFolder" Name="Linkclean"
+                      Target="[#TrayLauncher]" WorkingDirectory="INSTALLFOLDER" Icon="Linkclean.ico" />
+            <RemoveFolder Id="RemoveApp" On="uninstall" />
+            <RegistryValue Root="HKCU" Key="Software\Linkclean" Name="Installed"
+                           Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder" />
+    </Directory>
+    <Feature Id="Linkclean" Title="Linkclean" Level="1">
+      <ComponentRef Id="TrayApp" />
+    </Feature>
+  </Product>
+</Wix>
